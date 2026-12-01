@@ -258,11 +258,13 @@ html { scroll-behavior: smooth; }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js [data-reveal] { opacity: 1; transform: none; transition: none; } .js .slide { transition: none; } }
 
-/* ── escritorio por secciones (partials/transiciones.js): sin barra de scroll y con indicador de secciones ── */
-html.tn-paginas { scrollbar-width: none; }
+/* ── portada por secciones (partials/transiciones.js): sin barra de scroll, en cualquier dispositivo ── */
+html.tn-paginas { scrollbar-width: none; touch-action: pinch-zoom; overscroll-behavior: none; }
 html.tn-paginas::-webkit-scrollbar { display: none; }
 .tn-puntos { display: none; }
-html.tn-paginas .tn-puntos { position: fixed; right: 14px; top: 50%; translate: 0 -50%; z-index: 250; display: flex; flex-direction: column; gap: 4px; }
+@media (min-width: 64rem) and (pointer: fine) {
+  html.tn-paginas .tn-puntos { position: fixed; right: 14px; top: 50%; translate: 0 -50%; z-index: 250; display: flex; flex-direction: column; gap: 4px; }
+}
 .tn-puntos a { position: relative; display: block; width: 24px; height: 24px; border-radius: 50%; text-decoration: none; }
 .tn-puntos a::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1px solid color-mix(in oklab, var(--color-accent) 55%, transparent); background: transparent; transition: inset var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .tn-puntos a:hover::before { border-color: var(--color-accent); }

@@ -248,7 +248,7 @@
     var fin = ultima ? maxScroll() : activa.getBoundingClientRect().bottom + scrollY - innerHeight;
     return { min: min, max: Math.max(min, Math.min(fin, maxScroll())) };
   }
-  function activo() { return escritorio.matches && !reducido.matches; }
+  function activo() { return !reducido.matches; }
   function mostrarVisibles() {
     document.querySelectorAll('[data-reveal]').forEach(function (el) {
       var r = el.getBoundingClientRect();
@@ -303,7 +303,7 @@
 
   function ir(sec, y, dir, hash, pos) {
     if (ocupado) return;
-    ocupado = true; objetivo = null;
+    ocupado = true; objetivo = null; if (typeof pararInercia === 'function') pararInercia();
     var ov = document.createElement('div');
     ov.setAttribute('aria-hidden', 'true');
     ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;overflow:hidden;pointer-events:auto;';
@@ -443,7 +443,6 @@
     if (pendiente) return; pendiente = true;
     requestAnimationFrame(function () { pendiente = false; marcarPunto(); });
   }, { passive: true });
-  escritorio.addEventListener('change', aplicarModo);
   reducido.addEventListener('change', aplicarModo);
   addEventListener('resize', function () { ajustarAlturas(); marcarPunto(); });
   addEventListener('load', ajustarAlturas);
@@ -471,4 +470,48 @@
     y = Math.max(l.min, Math.min(l.max, y));
     moverA(y);
   });
+
+  /* pantallas táctiles (celular, tableta): el arrastre y la inercia los maneja la página y se cortan en el borde de la sección */
+  var dedo = null, inercia = null;
+  function pararInercia() { if (inercia !== null) { cancelAnimationFrame(inercia); inercia = null; } }
+  function correrInercia(v) {
+    (function f() {
+      if (ocupado) { inercia = null; return; }
+      v *= 0.95;
+      if (Math.abs(v) < 0.35) { inercia = null; return; }
+      var y = scrollY + v, a = acotar(y);
+      window.scrollTo({ top: a, behavior: 'instant' });
+      if (a !== y) { inercia = null; return; }
+      inercia = requestAnimationFrame(f);
+    })();
+  }
+  document.addEventListener('touchstart', function (e) {
+    pararInercia(); objetivo = null;
+    if (!activo() || ocupado || e.touches.length !== 1) { dedo = null; return; }
+    var t = e.target;
+    if (t && t.closest && t.closest('#nav, textarea, select')) { dedo = null; return; }
+    var p = e.touches[0];
+    dedo = { x: p.clientX, y: p.clientY, ult: p.clientY, tu: performance.now(), v: 0, eje: null };
+  }, { passive: true });
+  document.addEventListener('touchmove', function (e) {
+    if (!dedo || ocupado || e.touches.length !== 1) return;
+    var p = e.touches[0];
+    if (dedo.eje === null) {
+      var dx = Math.abs(p.clientX - dedo.x), dy = Math.abs(p.clientY - dedo.y);
+      if (dx < 6 && dy < 6) return;
+      dedo.eje = dy >= dx ? 'v' : 'h';
+    }
+    if (dedo.eje === 'h') return;                 /* el deslizamiento horizontal (carrusel) queda nativo */
+    if (e.cancelable) e.preventDefault();
+    var ahora = performance.now(), mov = dedo.ult - p.clientY, dt = Math.max(1, ahora - dedo.tu);
+    window.scrollTo({ top: acotar(scrollY + mov), behavior: 'instant' });
+    dedo.v = dedo.v * 0.7 + (mov / dt * 16) * 0.3;     /* píxeles por cuadro */
+    dedo.ult = p.clientY; dedo.tu = ahora;
+  }, { passive: false });
+  function soltar() {
+    var d = dedo; dedo = null;
+    if (d && d.eje === 'v' && Math.abs(d.v) > 1 && performance.now() - d.tu < 90) correrInercia(d.v);
+  }
+  document.addEventListener('touchend', soltar, { passive: true });
+  document.addEventListener('touchcancel', function () { dedo = null; }, { passive: true });
 })();
