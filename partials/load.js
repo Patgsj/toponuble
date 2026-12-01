@@ -24,12 +24,7 @@
     inject('nav-placeholder', replace(results[0]));
     inject('footer-placeholder', replace(results[1]));
 
-    // Marcar link activo estático (páginas de blog)
-    if (ACTIVE) {
-      document.querySelectorAll('.nav-link[data-nav="' + ACTIVE + '"]').forEach(function (el) {
-        el.classList.add('nav-link-active');
-      });
-    }
+    // En los artículos ningún botón del menú queda marcado: el menú lleva a la portada.
 
     // Nav: borde más marcado al hacer scroll (el estilo vive en css/chrome.css)
     var onScroll = function () {
