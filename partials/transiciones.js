@@ -296,7 +296,7 @@
   }
   function entrada(sec) {
     bloques(sec).forEach(function (el, i) {
-      el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+      el.animate([{ opacity: 0 }, { opacity: 1 }],
         { duration: 620, delay: 120 + Math.min(i, 8) * 55, easing: EASE_OUT, fill: 'backwards' });
     });
   }

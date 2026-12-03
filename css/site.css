@@ -254,7 +254,8 @@ html:not(.js) .hero__controls { display: none; }
 
 /* ── desplazamiento: scroll suave y entrada de cada sección (visible sin script) ── */
 html { scroll-behavior: smooth; }
-.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+/* solo fundido: un desplazamiento vertical al aparecer se siente como un tirón hacia arriba, sobre todo en el celular */
+.js [data-reveal] { opacity: 0; transition: opacity 700ms var(--ease-out); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js [data-reveal] { opacity: 1; transform: none; transition: none; } .js .slide { transition: none; } }
 
