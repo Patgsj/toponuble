@@ -444,7 +444,13 @@
     requestAnimationFrame(function () { pendiente = false; marcarPunto(); });
   }, { passive: true });
   reducido.addEventListener('change', aplicarModo);
-  addEventListener('resize', function () { ajustarAlturas(); marcarPunto(); });
+  /* en el celular la barra del navegador sube y baja mientras se desliza y cambia solo el alto de la pantalla:
+     eso no debe recalcular las alturas de las secciones (movería el contenido bajo el dedo) */
+  var anchoPrev = innerWidth, tactil = matchMedia('(pointer: coarse)');
+  addEventListener('resize', function () {
+    if (tactil.matches && innerWidth === anchoPrev) { marcarPunto(); return; }
+    anchoPrev = innerWidth; ajustarAlturas(); marcarPunto();
+  });
   addEventListener('load', ajustarAlturas);
   crearPuntos();
   aplicarModo();
