@@ -20,6 +20,7 @@ Las 21 comunas de la Región de Ñuble, Chile (incluye Chillán, Chillán Viejo,
 - [Tercero Autorizado en subdivisión de predios rústicos](https://toponuble.cl/blog/tercero-autorizado-subdivision-predios-rusticos): qué es, por qué la ley lo exige y cómo se coordina con el levantamiento topográfico.
 - [GPS de mano vs. GNSS en topografía](https://toponuble.cl/blog/gps-de-mano-vs-gnss-topografia): diferencia de precisión entre un GPS de mano y un equipo GNSS profesional, y por qué importa para un plano de subdivisión válido.
 - [Lo barato sale caro en topografía](https://toponuble.cl/blog/lo-barato-sale-caro-en-topografia): riesgos de contratar un levantamiento topográfico sin respaldo técnico ni Tercero Autorizado.
+- [Topografía con IA: mejor calidad en menos tiempo](https://toponuble.cl/blog/topografia-con-ia-mejor-calidad-menos-tiempo): cómo usamos inteligencia artificial para revisar mejor cada trámite y entregar antes, y qué sigue haciendo siempre un profesional.
 
 ## Asistente virtual (IA)
 
