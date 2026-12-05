@@ -204,7 +204,8 @@ html:not(.js) .hero__controls { display: none; }
 .post__excerpt { margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 52ch; }
 .post__more { display: inline-block; margin-top: var(--space-md); color: var(--color-accent); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--color-accent) 45%, transparent); text-underline-offset: 0.2em; }
 .post__more::after { content: " →"; }
-.post-list { grid-column: 8 / span 5; list-style: none; margin: 0; padding: 0; }
+.post-side { grid-column: 8 / span 5; }
+.post-list { list-style: none; margin: 0; padding: 0; }
 .post-list li + li { border-top: 1px solid var(--color-rule-2); }
 .post-list .post { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: var(--space-lg); align-items: center; padding-block: var(--space-lg); }
 .post-list li:first-child .post { padding-top: 0; }
@@ -301,8 +302,8 @@ html.tn-paginas::-webkit-scrollbar { display: none; }
   .provs { margin-top: var(--space-xl); grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
   .faq-wrap > .faq-head, #faq-list { grid-column: 1 / -1; position: static; }
   #faq-list { margin-top: var(--space-xl); }
-  .post--lead, .post-list { grid-column: 1 / -1; }
-  .post-list { margin-top: var(--space-2xl); }
+  .post--lead, .post-side { grid-column: 1 / -1; }
+  .post-side { margin-top: var(--space-2xl); }
   .contact__info, .form { grid-column: 1 / -1; }
   .contact { row-gap: var(--space-md); }
   .form { padding: var(--space-lg); }
@@ -339,3 +340,14 @@ html.tn-paginas::-webkit-scrollbar { display: none; }
   .vid__body, .vid__media { grid-column: 1 / -1; }
   .vid__media { margin-top: var(--space-2xl); }
 }
+
+/* Expansor de artículos: los más recientes visibles, el resto bajo "Ver más" */
+.post-more { border-top: 1px solid var(--color-rule-2); }
+.post-more summary { list-style: none; cursor: pointer; padding-block: var(--space-lg); font-weight: 600; color: var(--color-accent, #f5c400); }
+.post-more summary::-webkit-details-marker { display: none; }
+.post-more summary::after { content: " +"; }
+.post-more[open] summary::after { content: " −"; }
+.post-more__close, .post-more[open] .post-more__open { display: none; }
+.post-more[open] .post-more__close { display: inline; }
+.post-more .post-list li:first-child .post { padding-top: 0; }
+.post-more summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
