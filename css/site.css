@@ -351,3 +351,6 @@ html.tn-paginas::-webkit-scrollbar { display: none; }
 .post-more[open] .post-more__close { display: inline; }
 .post-more .post-list li:first-child .post { padding-top: 0; }
 .post-more summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* Contacto: en modo páginas la sección se estira a la pantalla; centrar su contenido en vertical */
+.tn-paginas .section--contact { display: flex; flex-direction: column; justify-content: center; }
